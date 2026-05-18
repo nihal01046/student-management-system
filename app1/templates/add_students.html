@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Add Students</title>
+    <link rel="stylesheet" href = "{% static 'css/style.css' %}">
+
+
+</head>
+
+<body>
+
+    <div class="container">
+        <center>
+
+        <h2>➕ Add Students</h2>
+        <a class ="btn-add"href="{% url 'home'%}">+ home </a>
+        </center>
+
+        <form method="POST" class="form-box">
+
+            {% csrf_token %}
+             
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" name="name" placeholder="Enter student name" required>
+        </div>
+        <div class="form-group">
+            <label>Age</label>
+            <input type="number" name="age" placeholder="Enter age" required>
+        </div>
+        <div class="form-group">
+            <label>Course</label>
+            <input type="text" name="course" placeholder="Enter course" required>
+        </div>
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
