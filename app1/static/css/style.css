@@ -1,88 +1,744 @@
-body{
-     background-color:rgb(172, 231, 172);
-    color:black;
-    margin-top: 15px;
-}
-table{
-    width: 100%;
-    border-collapse:collapse;
-    margin-top:20px;
-    background-color: aqua;
-    border-radius: 10px;
-    overflow: hidden;
+/* =========================================================
+   STUDENT MANAGEMENT SYSTEM
+   PROFESSIONAL ADMIN DASHBOARD UI — EMERALD & TEAL THEME
+   Fresh EdTech Mint & Emerald Palette with Crisp Modern Cards
+   ========================================================= */
 
+/* ---------- Google Font ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* ---------- Root Variables (Emerald & Teal Theme) ---------- */
+:root {
+    --primary: #059669;            /* Rich Emerald */
+    --primary-dark: #047857;       /* Dark Emerald */
+    --primary-light: #ecfdf5;      /* Mint Wash */
+    --primary-border: #a7f3d0;     /* Soft Emerald Border */
+
+    --teal: #0d9488;               /* Crisp Teal */
+    --teal-light: #f0fdfa;         /* Soft Teal Wash */
+    --teal-border: #99f6e4;        /* Soft Teal Border */
+
+    --success: #16a34a;
+    --success-light: #f0fdf4;
+
+    --danger: #dc2626;
+    --danger-dark: #b91c1c;
+    --danger-light: #fef2f2;
+
+    --warning: #d97706;
+
+    --text: #0f172a;               /* Deep Slate */
+    --text-secondary: #475569;     /* Slate 600 */
+    --text-light: #94a3b8;         /* Slate 400 */
+
+    --background: #f4f8f6;         /* Clean Soft Mint-Slate */
+    --surface: #ffffff;            /* Pure White Cards */
+    --border: #e2e8f0;             /* Crisp Slate Border */
+
+    --sidebar: #0f172a;
+    --sidebar-hover: #1e293b;
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.08);
+
+    --radius-sm: 8px;
+    --radius: 12px;
+    --radius-lg: 16px;
 }
-table{
-    margin-top:20px;
-    background:rgb(163, 189, 236);
-    border-radius: 10px;
-    overflow: hidden;
+
+/* ---------- Global Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-table th {
-    background:rgb(red, green, blue);
-    color: rgb(0, 0, 0);
-    padding: 12px;
+
+html {
+    scroll-behavior: smooth;
 }
-table td {
-    background:rgb(249, 172, 172);
-    color: rgb(9, 9, 9);
-    padding: 12px;
-}
-.btn-add{
-    background:black;
-    color:white;
-    margin-bottom:15px;
-    padding:5px;
-}
-.form-group{
-    background-color:rgb(156, 230, 179);
-    color:rgb(24, 23, 23);
-}
-.form-box{
-    background-color: rgb(236, 238, 241);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 15px;
-}
-label{
-    font-weight: bold;
-}
-button:hover {
-    background:blue;
-}
-button{
-    background:black;
-    color:white;
-    border:none;
-    border-radius:7px;
-    cursor:pointer;
-    transition:0.2s ease;
-}
-a {
-    background:rgb(7, 7, 7);
-    padding: 6px 12px;
-    border-radius: 6px;
-    margin: 2px;
-    display: inline-block;
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
     font-size: 14px;
-    transition: 0.2s ease;
-
-}
-.delete-btn{
-     background:rgb(241, 12, 12);
-    color:white;
-    border:none;
-    border-radius:7px;
-    cursor:pointer;
-    transition:0.2s ease;
-
-}
-.delete{
-    background-color:rgb(213, 166, 79);
-    color:white;
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
 }
 
+/* ---------- Links ---------- */
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
+a:hover {
+    text-decoration: none;
+}
 
+/* =========================================================
+   NAVIGATION / HEADER
+   ========================================================= */
+nav {
+    height: 72px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+}
 
+/* Logo / Brand */
+nav a:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.4px;
+}
+
+nav a:first-child::before {
+    content: "🎓";
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-light);
+    border: 1px solid var(--primary-border);
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+/* Navigation Links */
+nav a:not(:first-child) {
+    padding: 9px 14px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+nav a:not(:first-child):hover {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+/* Add Student navigation */
+nav a[href*="add"] {
+    background: var(--primary);
+    color: white !important;
+    padding: 10px 16px;
+    border-radius: 9px;
+    box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+}
+
+nav a[href*="add"]:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.3);
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+main,
+.container,
+.content,
+.dashboard {
+    width: min(1400px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 36px 0 40px;
+}
+
+/* Page Heading */
+h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #0f172a;
+    margin-bottom: 8px;
+}
+
+h1 + p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+button,
+.btn,
+a.btn,
+input[type="submit"] {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 9px 16px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.15s ease;
+}
+
+/* Primary Button */
+button,
+.btn-primary,
+a[href*="add"],
+input[type="submit"] {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 5px rgba(5, 150, 105, 0.22);
+}
+
+button:hover,
+.btn-primary:hover,
+a[href*="add"]:hover,
+input[type="submit"]:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(5, 150, 105, 0.28);
+}
+
+button:active,
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Secondary / Cancel Button */
+.btn-secondary {
+    background: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #e2e8f0 !important;
+    box-shadow: none !important;
+}
+
+.btn-secondary:hover {
+    background: #e2e8f0 !important;
+    color: #1e293b !important;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   STATISTICS CARDS
+   ========================================================= */
+.stats,
+.statistics,
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.stat-card,
+.stats > div,
+.statistics > div {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow-sm);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.stat-card:hover,
+.stats > div:hover,
+.statistics > div:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+    border-color: var(--primary-border);
+}
+
+.stat-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.stat-number {
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 4px;
+}
+
+.stat-desc {
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 500;
+}
+
+/* =========================================================
+   SEARCH / FILTER AREA
+   ========================================================= */
+.search-container,
+.filters,
+.toolbar,
+.search-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Search Input */
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+select,
+textarea {
+    font-family: inherit;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="search"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+/* =========================================================
+   TABLE CONTAINER
+   ========================================================= */
+.table-container,
+.card,
+.table-wrapper {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+thead th {
+    padding: 15px 18px;
+    text-align: left;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+}
+
+tbody tr {
+    background: white;
+    transition: background 0.15s ease;
+}
+
+tbody tr:hover {
+    background: #f0fdf9;
+}
+
+tbody td {
+    padding: 17px 18px;
+    color: #334155;
+    font-size: 14px;
+    border-bottom: 1px solid #eef2f7;
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody td:first-child {
+    color: var(--text-secondary);
+    font-weight: 600;
+    width: 80px;
+}
+
+tbody td:nth-child(2) {
+    color: var(--text);
+    font-weight: 600;
+}
+
+tbody td:nth-child(3) {
+    color: var(--text-secondary);
+}
+
+/* =========================================================
+   COURSE BADGE
+   ========================================================= */
+.badge,
+.course-badge,
+.course {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border: 1px solid var(--primary-border);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+.actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* Edit (Teal Accent) */
+.edit,
+.edit-btn,
+a[href*="edit"],
+a[href*="update"] {
+    background: var(--teal-light) !important;
+    color: var(--teal) !important;
+    border: 1px solid var(--teal-border) !important;
+    min-height: 34px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.edit:hover,
+.edit-btn:hover,
+a[href*="edit"]:hover,
+a[href*="update"]:hover {
+    background: var(--teal-border) !important;
+    color: #0f766e !important;
+    transform: translateY(-1px);
+}
+
+/* Delete (Destructive Rose/Red) */
+.delete,
+.delete-btn,
+a[href*="delete"] {
+    background: #fef2f2 !important;
+    color: #dc2626 !important;
+    border: 1px solid #fee2e2 !important;
+    min-height: 34px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.delete:hover,
+.delete-btn:hover,
+a[href*="delete"]:hover {
+    background: #fee2e2 !important;
+    color: #b91c1c !important;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+form {
+    width: 100%;
+}
+
+.form-container,
+.form-card,
+form.card {
+    max-width: 650px;
+    margin: 30px auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    box-shadow: var(--shadow);
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================================
+   ALERT / DJANGO MESSAGES
+   ========================================================= */
+.messages {
+    margin-bottom: 20px;
+}
+
+.message,
+.alert {
+    padding: 12px 15px;
+    border-radius: 9px;
+    border: 1px solid var(--primary-border);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.success {
+    background: var(--primary-light);
+    border-color: var(--primary-border);
+    color: var(--primary-dark);
+}
+
+.error {
+    background: var(--danger-light);
+    border-color: #fecaca;
+    color: var(--danger);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+footer {
+    width: min(1400px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 20px 0 30px;
+    color: var(--text-light);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.empty-state h3 {
+    margin-bottom: 6px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   AVATAR (Emerald Tone)
+   ========================================================= */
+.avatar {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
+    border: 1px solid var(--primary-border);
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 10px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   DELETE PREVIEW BOX
+   ========================================================= */
+.delete-preview {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+   ========================================================= */
+@media (max-width: 900px) {
+    nav {
+        padding: 0 20px;
+    }
+    main,
+    .container,
+    .content,
+    .dashboard {
+        width: calc(100% - 32px);
+        padding-top: 28px;
+    }
+    .stats,
+    .statistics,
+    .stat-cards {
+        grid-template-columns: 1fr;
+    }
+    .search-container,
+    .filters,
+    .toolbar,
+    .search-bar {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 650px) {
+    nav {
+        height: auto;
+        min-height: 64px;
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    nav a:first-child {
+        width: 100%;
+    }
+    h1 {
+        font-size: 27px;
+    }
+    main,
+    .container,
+    .content,
+    .dashboard {
+        width: calc(100% - 24px);
+        padding-top: 22px;
+    }
+    .table-container,
+    .table-wrapper {
+        overflow-x: auto;
+    }
+    table {
+        min-width: 700px;
+    }
+    .form-container,
+    .form-card,
+    form.card {
+        padding: 20px;
+    }
+    footer {
+        width: calc(100% - 24px);
+    }
+}
+
+@media (max-width: 450px) {
+    nav a:not(:first-child) {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+    h1 {
+        font-size: 24px;
+    }
+    h1 + p {
+        font-size: 13px;
+    }
+    .stat-card,
+    .stats > div,
+    .statistics > div {
+        padding: 17px;
+    }
+}

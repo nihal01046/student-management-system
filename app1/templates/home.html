@@ -1,71 +1,137 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Student List</title>
-    <link rel="stylesheet" href = "{% static 'css/style.css' %}">
-</head>
+{% block title %}Students | Student Management System{% endblock %}
 
-<body>
+{% block content %}
+<!-- Heading -->
+<h1>Students</h1>
+<p>Manage student records, view details, and perform CRUD operations.</p>
 
-    <div class="container">
-        <center>
-        <h2>🎓 Student List</h2>
-        </cernter>
-        <a class ="btn-add"href="{% url 'add_students'%}">+ Add Student </a>
+<!-- Statistics Cards -->
+<div class="stats">
+    <div class="stat-card">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-number">{{ total_students }}</div>
+        <div class="stat-desc">Currently enrolled</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Active Courses</div>
+        <div class="stat-number">{{ total_courses }}</div>
+        <div class="stat-desc">Available courses</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Average Age</div>
+        <div class="stat-number">{{ avg_age }}</div>
+        <div class="stat-desc">Years</div>
+    </div>
+</div>
 
-        {% if students %}
+<!-- Search Bar Toolbar -->
+<div class="toolbar">
+    <input type="text" id="searchInput" placeholder="Search students by name, age, or course..." autocomplete="off">
+</div>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Age</th>
-                    <th>Course</th>
-                    <th>delete</th>
-                    <th>update</th>
+<!-- Table Card -->
+<div class="table-container">
+    {% if students %}
+    <table id="studentsTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student</th>
+                <th>Age</th>
+                <th>Course</th>
+                <th style="text-align: right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in students %}
+            <tr class="student-row" data-name="{{ student.name|lower }}" data-course="{{ student.course|lower }}" data-age="{{ student.age }}" data-id="{{ student.id }}">
+                <td>#{{ student.id }}</td>
+                <td>
+                    <span class="avatar">{{ student.name|slice:":2" }}</span>
+                    <strong>{{ student.name }}</strong>
+                </td>
+                <td>{{ student.age }} yrs</td>
+                <td><span class="course-badge">{{ student.course }}</span></td>
+                <td>
+                    <div class="actions">
+                        <a href="{% url 'update_student' student.id %}" class="edit-btn">Edit</a>
+                        <a href="{% url 'delete_student' student.id %}" class="delete-btn">Delete</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
-                </tr>
-            </thead>
-
-           <tbody>
-
-    {% for student in students %}
-
-    <tr>
-        <td>{{ student.name }}</td>
-        <td>{{ student.age }}</td>
-        <td>{{ student.course }}</td>
-
-        <td>
-            <a href="{% url 'delete_student' student.id %}">
-                <button class="delete-btn">Delete</button>
-
-            
-        </td>
-        <td>
-            </a>
-            <a href="{% url 'update_student' student.id %}">
-                <button class="update-btn">update</button>
-
-            </a>
-        </td>
-    </tr>
-
-    {% endfor %}
-
-</tbody>
-
-        {% else %}
-
-        <p class="empty-message">No students available</p>
-
-        {% endif %}
-
+    <!-- No Search Matches Box -->
+    <div id="noMatchBox" class="empty-state" style="display: none; border: none; box-shadow: none;">
+        <h3>No matching students</h3>
+        <p>No student records match your search query. Try clearing the input.</p>
+        <button type="button" class="btn btn-secondary" onclick="clearSearch()">Clear Search</button>
     </div>
 
-</body>
-</html>
+    {% else %}
+    <!-- Empty Database State -->
+    <div class="empty-state" style="border: none; box-shadow: none;">
+        <h3>No students found</h3>
+        <p>There are no students in the database yet. Add your first student to get started.</p>
+        <a href="{% url 'add_students' %}" class="btn">+ Add Student</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Live Search Filter
+    const searchInput = document.getElementById('searchInput');
+    const rows = document.querySelectorAll('.student-row');
+    const tableEl = document.getElementById('studentsTable');
+    const noMatchBox = document.getElementById('noMatchBox');
+
+    function filterStudents() {
+        const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        let matches = 0;
+
+        rows.forEach(row => {
+            const name = row.getAttribute('data-name') || '';
+            const course = row.getAttribute('data-course') || '';
+            const age = row.getAttribute('data-age') || '';
+            const id = row.getAttribute('data-id') || '';
+
+            const isMatch = !query || name.includes(query) || course.includes(query) || age.includes(query) || id.includes(query);
+
+            if (isMatch) {
+                row.style.display = '';
+                matches++;
+            } else {
+                row.style.display = 'none';
+            }
+        });
+
+        if (rows.length > 0) {
+            if (matches === 0) {
+                if (noMatchBox) noMatchBox.style.display = 'block';
+                if (tableEl) tableEl.style.display = 'none';
+            } else {
+                if (noMatchBox) noMatchBox.style.display = 'none';
+                if (tableEl) tableEl.style.display = 'table';
+            }
+        }
+    }
+
+    function clearSearch() {
+        if (searchInput) {
+            searchInput.value = '';
+            filterStudents();
+        }
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('input', filterStudents);
+    }
+</script>
+{% endblock %}
